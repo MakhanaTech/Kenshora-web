@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script type='text/javascript' nonce='KFVAOlZ1gHzWqEid3PO41Q==' src='https://contribution-qw.usercontent.google.com/Puw6YFLQvn-AFeOvwnyNuhrqjuh85NZBJvUuJLsnnBFr2JgZfr_-bi0PyhNZvc5i7Ic8ARoS0vLBkNu90sJa96nYQQ67Y314SF4B5ThNhkTRZG-Xb5Li0PLNKadhdA_voe1xG9y-_Nf4VjSfkn2jeBhBFUZghKzlLqYRVi6HTx7OZBD1lQUj53P_RFVRWKnEdXHvVqAbYV7jJ9A5yoWxamDRb9s6mE4_qC38be3EJDETiLKRGKxjl1kgoXJxl7J0bA0VEms8R_eNclAcyGd0NtiERSn988eNHjCECe-qqzp1rCoBpOHxqU3Tn-TvuSZq5JtqeyVxhKSWnYeBmoWgbJmlYDiQE1WIlr0GnnLwb0Ot_z8QQPgddolDFauE6CIcqiRKwcPnIm1g-PLKOj_Q_q-D67RxAhlTokaUIg05Ff4vu_pCdfjKSrJ_i9_ATb8fIL83GnpIdMapx22p9pM_Bd_M_8KSRvMg5kicGJoMio7Z8ale8d-8BLLISq0Rbr8spZl4merkqyO74GOY__aPDD2couG4gPg_qe076TMs9ATbXZTocjFB2X1-4wJijslzN-9w-ibizFV54RafgNEZBBbw0O-71LqTBiZ4VG5NCsWqQKcstlUh2XKW94AIQwxdTIg-piO3T9Z2LsgnhOz8BG1fIlk0u-q6qb3sWI7bKTl4sZSRQlZ5N-oOilaAwi8RZwt08MjYXczapDkxrHulsfrqshQNmxbEvqhEYBE4V-1ySqY'></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenshora — Preview Hero Verde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cream: #F8F5F0;
+      --blush: #EADFDB;
+      --rose: #C9A7A0;
+      --rose-deep: #926254;
+      --ocre: #745A3E;
+      --sage: #A7B29A;
+      --sage-deep: #5E6B52;
+      --ink: #3E3023;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      line-height: 1.625;
+      color: var(--ink);
+      background-color: var(--cream);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6%;
+      background-color: var(--sage);
+      border-bottom: 1px solid rgba(62, 48, 35, 0.14);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      line-height: 1.05;
+    }
+
+    .brand-sig {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 24px;
+      background-color: var(--rose-deep);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ink);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 12px 22px;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+    }
+
+    .hero-green {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--sage);
+      padding: 76px 6% 88px;
+      color: var(--ink);
+    }
+
+    .geo-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-panel {
+      background-color: rgba(248, 245, 240, 0.92);
+      padding: 44px 40px;
+      border-radius: 4px;
+      border: 1px solid rgba(62, 48, 35, 0.12);
+    }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--sage-deep);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 4.4vw, 56px);
+      line-height: 1.1;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.35;
+      color: var(--ocre);
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      color: var(--ink);
+      margin-bottom: 28px;
+      max-width: 54ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-aside {
+      background-color: var(--cream);
+      padding: 32px;
+      border-radius: 4px;
+      border: 1px solid rgba(62, 48, 35, 0.14);
+    }
+
+    .hero-aside h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 500;
+      color: var(--ocre);
+      margin-bottom: 12px;
+    }
+
+    .hero-aside p {
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .pill-note {
+      display: inline-block;
+      padding: 6px 12px;
+      background-color: var(--blush);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .pillars {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 64px 6%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background-color: var(--blush);
+      padding: 28px;
+      border-radius: 4px;
+    }
+
+    .pillar-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ocre);
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-actions {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <span class="brand-wordmark">kenshora</span>
+      <span class="brand-sig">by Maria Zerpa</span>
+    </div>
+    <nav class="nav-actions">
+      <a class="nav-link" href="#pilares">Enfoque</a>
+      <a class="btn-primary" href="#sesion">Book a session</a>
+    </nav>
+  </header>
+
+  <section class="hero-green" id="sesion">
+    <svg class="geo-layer" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="1180" cy="140" r="220" fill="#EADFDB" fill-opacity="0.34" />
+      <rect x="70" y="90" width="240" height="240" rx="120" fill="#5E6B52" fill-opacity="0.16" />
+      <polygon points="1260,640 1440,360 1440,720" fill="#C9A7A0" fill-opacity="0.28" />
+      <circle cx="340" cy="590" r="130" stroke="#F8F5F0" stroke-opacity="0.45" stroke-width="1.5" fill="none" />
+    </svg>
+
+    <div class="hero-grid">
+      <div class="hero-panel">
+        <p class="eyebrow">A More Fulfilling Life Starts with You</p>
+        <h1>Claridad y bienestar para mujeres 40+</h1>
+        <p class="tagline">Inner Harmony. Outer Joy.</p>
+        <p class="hero-copy">
+          Acompañamiento cercano y estructurado para reconectar con tu energía, tu ritmo y tu bienestar en medio de los cambios de etapa, carrera, familia y perimenopausia.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#pilares">Book a session</a>
+          <a class="btn-secondary" href="#pilares">Conocer el enfoque</a>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <span class="pill-note">Variación · Fondo Verde</span>
+        <h2>Calma con estructura</h2>
+        <p>
+          El fondo Sage aporta frescura orgánica mientras el panel en Cream mantiene el texto con contraste limpio y fácil de leer desde el primer vistazo.
+        </p>
+        <p style="margin-bottom: 0; font-size: 13px; color: var(--ocre);">
+          by Maria Zerpa · Coaching &amp; Comunidad
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pillars" id="pilares">
+    <article class="pillar-card">
+      <h3>Claridad cotidiana</h3>
+      <p>Hábitos sostenibles paso a paso, sin fórmulas imposibles ni promesas vacías.</p>
+    </article>
+    <article class="pillar-card">
+      <h3>Acompañamiento 1:1 y grupal</h3>
+      <p>Espacios cálidos y profesionales pensados para mujeres con alta exigencia diaria.</p>
+    </article>
+    <article class="pillar-card">
+      <h3>Bienestar consciente</h3>
+      <p>Escuchar las señales de tu energía, descanso y ánimo con base práctica y humana.</p>
+    </article>
+  </section>
+</body>
+</html>
