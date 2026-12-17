@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script type='text/javascript' nonce='1tnG1BkHQgTJSoq9EKk9lw==' src='https://contribution-qw.usercontent.google.com/xfQDDefIQlb-_rhf0W7VuwIvlvOBwuoyl_RSZa8xuDXc9I-_NNwr-rWPxQXzhvTaehT4EJ-Nuf2ZGk-Bd0ZT7frOVigtt366BRSlQGn_VFg4xVvtCS7HwAMqLVqH6EplcMa0658tKxbcx1wjagY1qGjIPQvfjaGCw-8ktuSq3IxeXu5MwB4BiUiNIwVD4BkoNuhSQtysfZPj3ZHQxj8wrdZiKi5MOmfqODEMOx8uME7lJ4FNUoaB3_wqD_oEgeEwKFLpv-aB2H1pape3Jj5q0eBP4MpcEaP6heQKwdh7Iv7QqtwX8E5dfBVd5Hhx5Si_Zn_nWiEdxVlPbfZd2k5tKPArhJfxfnE2WIrQWrPKlfwpuvoZhLtgVvD_gUBk2vvFWCP5Ibb8kU-0J43dl87GRc00QOjDhMw_cm5EnvLvDv9tKZcVonTo5bnt9E4iXtr-d-cvlGKHaan_7y743wtZnh8Mz-DRgaQY0Ct9Xjen_mz-zP_JUCI75WmhNmTZlez1JsLLGo_dMy7UCKnjjj6ozncHY_PbqYO4hQi7k4wOi_1Ktl7wRLYhcKB285uXykcyoV4H53O5n0MXLqrVakQqiS8yh-EqTmcitX4lsjviqII6fjgEcgCU4iB0I_xxqOkJNBYeLt-xRq_tQyNhC9By2OZgzjjvrABLAUKxM9nBVjwIV-K0tiq73t56l24oiUm9curdMt8877DUjRWinA'></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenshora v5 — Selector de Previews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cream: #F8F5F0;
+      --blush: #EADFDB;
+      --rose: #C9A7A0;
+      --rose-deep: #926254;
+      --ocre: #745A3E;
+      --sage: #A7B29A;
+      --sage-deep: #5E6B52;
+      --ink: #3E3023;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      line-height: 1.625;
+      color: var(--ink);
+      background-color: var(--cream);
+    }
+
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--ink);
+      color: var(--cream);
+      padding: 14px 5%;
+      border-bottom: 1px solid rgba(248, 245, 240, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .switcher-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .switcher-brand span.wm {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .switcher-brand span.tag {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .preview-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-btn {
+      appearance: none;
+      border: 1px solid rgba(248, 245, 240, 0.28);
+      background-color: transparent;
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      border-color: var(--rose);
+      color: var(--blush);
+    }
+
+    .menu-btn.is-active {
+      background-color: var(--rose-deep);
+      border-color: var(--rose-deep);
+      color: var(--cream);
+    }
+
+    .preview-stage {
+      display: none;
+    }
+
+    .preview-stage.is-active {
+      display: block;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6%;
+      border-bottom: 1px solid rgba(116, 90, 62, 0.15);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+
+    .brand-sig {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .btn-rose {
+      display: inline-block;
+      padding: 13px 24px;
+      background-color: var(--rose-deep);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 12px 22px;
+      background-color: transparent;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+    }
+
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 6% 88px;
+    }
+
+    .geo-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--sage-deep);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 4.4vw, 56px);
+      line-height: 1.1;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.35;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      margin-bottom: 28px;
+      max-width: 54ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .aside-card {
+      padding: 32px;
+      border-radius: 4px;
+      border: 1px solid rgba(62, 48, 35, 0.14);
+    }
+
+    .aside-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 500;
+      color: var(--ocre);
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    .pillars {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 60px 6%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar {
+      padding: 28px;
+      border-radius: 4px;
+    }
+
+    .pillar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ocre);
+      margin-bottom: 10px;
+    }
+
+    /* Variant 1: Hero Verde */
+    .stage-verde .topbar,
+    .stage-verde .hero-section {
+      background-color: var(--sage);
+      color: var(--ink);
+    }
+    .stage-verde .brand-wordmark { color: var(--cream); }
+    .stage-verde .brand-sig { color: var(--ink); }
+    .stage-verde .hero-main {
+      background-color: rgba(248, 245, 240, 0.94);
+      padding: 40px;
+      border-radius: 4px;
+      border: 1px solid rgba(62, 48, 35, 0.12);
+    }
+    .stage-verde h1 { color: var(--ink); }
+    .stage-verde .tagline { color: var(--ocre); }
+    .stage-verde .aside-card { background-color: var(--cream); }
+    .stage-verde .badge { background-color: var(--blush); color: var(--ink); }
+    .stage-verde .pillar { background-color: var(--blush); }
+
+    /* Variant 2: Hero Crema */
+    .stage-crema .topbar,
+    .stage-crema .hero-section {
+      background-color: var(--cream);
+      color: var(--ink);
+    }
+    .stage-crema .brand-wordmark,
+    .stage-crema .brand-sig,
+    .stage-crema h1 { color: var(--ocre); }
+    .stage-crema .tagline { color: var(--rose-deep); }
+    .stage-crema .aside-card { background-color: var(--blush); }
+    .stage-crema .badge { background-color: var(--cream); color: var(--sage-deep); }
+    .stage-crema .pillar { background-color: var(--blush); }
+
+    /* Variant 3: Serena */
+    .stage-serena .topbar { background-color: var(--cream); }
+    .stage-serena .hero-section { background-color: var(--blush); }
+    .stage-serena .brand-wordmark,
+    .stage-serena .brand-sig,
+    .stage-serena h1 { color: var(--ocre); }
+    .stage-serena .tagline { color: var(--sage-deep); }
+    .stage-serena .aside-card { background-color: var(--cream); }
+    .stage-serena .badge { background-color: var(--sage); color: var(--ink); }
+    .stage-serena .pillar { background-color: var(--cream); border: 1px solid rgba(116, 90, 62, 0.14); }
+
+    /* Variant 4: Bold */
+    .stage-bold .topbar,
+    .stage-bold .hero-section { background-color: var(--ocre); color: var(--cream); }
+    .stage-bold .brand-wordmark,
+    .stage-bold .brand-sig,
+    .stage-bold h1 { color: var(--cream); }
+    .stage-bold .eyebrow { color: var(--blush); }
+    .stage-bold .tagline { color: var(--rose); }
+    .stage-bold .hero-copy { color: var(--cream); }
+    .stage-bold .btn-outline { color: var(--cream); border-color: var(--cream); }
+    .stage-bold .aside-card { background-color: var(--cream); color: var(--ink); }
+    .stage-bold .badge { background-color: var(--blush); color: var(--ocre); }
+    .stage-bold .pillar { background-color: var(--blush); }
+
+    /* Variant 5: Orgánica */
+    .stage-organica .topbar { background-color: var(--cream); }
+    .stage-organica .hero-section {
+      background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 65%, rgba(167, 178, 154, 0.28) 100%);
+    }
+    .stage-organica .brand-wordmark,
+    .stage-organica .brand-sig,
+    .stage-organica h1 { color: var(--ocre); }
+    .stage-organica .tagline { color: var(--sage-deep); }
+    .stage-organica .aside-card { background-color: rgba(248, 245, 240, 0.9); }
+    .stage-organica .badge { background-color: var(--rose); color: var(--ink); }
+    .stage-organica .pillar { background-color: var(--blush); }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="switcher-bar" role="navigation" aria-label="Menú de previews Kenshora v5">
+    <div class="switcher-brand">
+      <span class="wm">kenshora</span>
+      <span class="tag">v5 · Previews</span>
+    </div>
+    <div class="preview-menu">
+      <button class="menu-btn is-active" data-target="verde" type="button">1. Hero Verde</button>
+      <button class="menu-btn" data-target="crema" type="button">2. Hero Crema</button>
+      <button class="menu-btn" data-target="serena" type="button">3. Serena</button>
+      <button class="menu-btn" data-target="bold" type="button">4. Bold</button>
+      <button class="menu-btn" data-target="organica" type="button">5. Orgánica</button>
+    </div>
+  </div>
+
+  <!-- 1. Hero Verde -->
+  <div class="preview-stage stage-verde is-active" id="stage-verde">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">kenshora</span>
+        <span class="brand-sig">by Maria Zerpa</span>
+      </div>
+      <a class="btn-rose" href="#footer-verde">Book a session</a>
+    </header>
+    <section class="hero-section">
+      <svg class="geo-layer" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="1180" cy="140" r="220" fill="#EADFDB" fill-opacity="0.34" />
+        <rect x="70" y="90" width="240" height="240" rx="120" fill="#5E6B52" fill-opacity="0.16" />
+        <polygon points="1260,640 1440,360 1440,720" fill="#C9A7A0" fill-opacity="0.28" />
+        <circle cx="340" cy="590" r="130" stroke="#F8F5F0" stroke-opacity="0.45" stroke-width="1.5" fill="none" />
+      </svg>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow">A More Fulfilling Life Starts with You</p>
+          <h1>Claridad y bienestar para mujeres 40+</h1>
+          <p class="tagline">Inner Harmony. Outer Joy.</p>
+          <p class="hero-copy">Acompañamiento cercano y estructurado para reconectar con tu energía, tu ritmo y tu bienestar en cada etapa.</p>
+          <div class="cta-row">
+            <a class="btn-rose" href="#footer-verde">Book a session</a>
+            <a class="btn-outline" href="#footer-verde">Ver enfoque</a>
+          </div>
+        </div>
+        <aside class="aside-card">
+          <span class="badge">Preview v5 · Fondo Verde</span>
+          <h2>Variación Hero Verde</h2>
+          <p>Fondo Sage con panel Cream de alto contraste para destacar el mensaje inicial y el llamado a la acción.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="pillars" id="footer-verde">
+      <article class="pillar"><h3>Coaching 1:1</h3><p>Acompañamiento personalizado con claridad y estructura.</p></article>
+      <article class="pillar"><h3>Comunidad</h3><p>Grupos de apoyo para mujeres profesionales 40+.</p></article>
+      <article class="pillar"><h3>Hábitos reales</h3><p>Pequeños pasos sostenibles sin promesas vacías.</p></article>
+    </section>
+  </div>
+
+  <!-- 2. Hero Crema -->
+  <div class="preview-stage stage-crema" id="stage-crema">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">kenshora</span>
+        <span class="brand-sig">by Maria Zerpa</span>
+      </div>
+      <a class="btn-rose" href="#footer-crema">Book a session</a>
+    </header>
+    <section class="hero-section">
+      <svg class="geo-layer" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="1180" cy="140" r="220" fill="#EADFDB" fill-opacity="0.72" />
+        <rect x="70" y="90" width="240" height="240" rx="120" fill="#A7B29A" fill-opacity="0.22" />
+        <polygon points="1260,640 1440,360 1440,720" fill="#C9A7A0" fill-opacity="0.24" />
+        <circle cx="340" cy="590" r="130" stroke="#745A3E" stroke-opacity="0.2" stroke-width="1.5" fill="none" />
+      </svg>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">A More Fulfilling Life Starts with You</p>
+          <h1>Claridad y bienestar para mujeres 40+</h1>
+          <p class="tagline">Inner Harmony. Outer Joy.</p>
+          <p class="hero-copy">Acompañamiento cercano y estructurado para reconectar con tu energía, tu ritmo y tu bienestar en cada etapa.</p>
+          <div class="cta-row">
+            <a class="btn-rose" href="#footer-crema">Book a session</a>
+            <a class="btn-outline" href="#footer-crema">Ver enfoque</a>
+          </div>
+        </div>
+        <aside class="aside-card">
+          <span class="badge">Preview v5 · Fondo Crema</span>
+          <h2>Variación Hero Crema</h2>
+          <p>Lienzo Cream luminoso con figuras geométricas en Blush, Rose y Sage para una entrada limpia y editorial.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="pillars" id="footer-crema">
+      <article class="pillar"><h3>Coaching 1:1</h3><p>Acompañamiento personalizado con claridad y estructura.</p></article>
+      <article class="pillar"><h3>Comunidad</h3><p>Grupos de apoyo para mujeres profesionales 40+.</p></article>
+      <article class="pillar"><h3>Hábitos reales</h3><p>Pequeños pasos sostenibles sin promesas vacías.</p></article>
+    </section>
+  </div>
+
+  <!-- 3. Serena -->
+  <div class="preview-stage stage-serena" id="stage-serena">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">kenshora</span>
+        <span class="brand-sig">by Maria Zerpa</span>
+      </div>
+      <a class="btn-rose" href="#footer-serena">Book a session</a>
+    </header>
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">A More Fulfilling Life Starts with You</p>
+          <h1>Una pausa serena para volver a ti</h1>
+          <p class="tagline">Inner Harmony. Outer Joy.</p>
+          <p class="hero-copy">Propuesta de atmósfera suave en Blush y Cream pensada para transmitir calma y cercanía.</p>
+          <div class="cta-row"><a class="btn-rose" href="#footer-serena">Book a session</a></div>
+        </div>
+        <aside class="aside-card">
+          <span class="badge">Propuesta · Serena</span>
+          <h2>Calma y equilibrio</h2>
+          <p>Enfoque visual reposado para acompañar procesos de transición y bienestar.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="pillars" id="footer-serena">
+      <article class="pillar"><h3>Coaching 1:1</h3><p>Sesiones guiadas con empatía y foco práctico.</p></article>
+      <article class="pillar"><h3>Grupos</h3><p>Espacios compartidos entre mujeres 40+.</p></article>
+      <article class="pillar"><h3>Bienestar</h3><p>Escucha corporal y ritmo cotidiano.</p></article>
+    </section>
+  </div>
+
+  <!-- 4. Bold -->
+  <div class="preview-stage stage-bold" id="stage-bold">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">kenshora</span>
+        <span class="brand-sig">by Maria Zerpa</span>
+      </div>
+      <a class="btn-rose" href="#footer-bold">Book a session</a>
+    </header>
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">A More Fulfilling Life Starts with You</p>
+          <h1>Determinación y claridad en cada paso</h1>
+          <p class="tagline">Inner Harmony. Outer Joy.</p>
+          <p class="hero-copy">Propuesta con mayor peso visual sobre Ocre tostado y acentos en Rose Deep y Cream.</p>
+          <div class="cta-row"><a class="btn-rose" href="#footer-bold">Book a session</a></div>
+        </div>
+        <aside class="aside-card">
+          <span class="badge">Propuesta · Bold</span>
+          <h2>Presencia firme</h2>
+          <p>Contraste marcado para destacar el propósito de la marca desde el primer scroll.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="pillars" id="footer-bold">
+      <article class="pillar"><h3>Coaching 1:1</h3><p>Plan claro con objetivos reales.</p></article>
+      <article class="pillar"><h3>Grupos</h3><p>Acompañamiento con criterio y calidez.</p></article>
+      <article class="pillar"><h3>Bienestar</h3><p>Energía sostenible a lo largo del año.</p></article>
+    </section>
+  </div>
+
+  <!-- 5. Orgánica -->
+  <div class="preview-stage stage-organica" id="stage-organica">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">kenshora</span>
+        <span class="brand-sig">by Maria Zerpa</span>
+      </div>
+      <a class="btn-rose" href="#footer-organica">Book a session</a>
+    </header>
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">A More Fulfilling Life Starts with You</p>
+          <h1>Crecimiento natural, sin prisas</h1>
+          <p class="tagline">Inner Harmony. Outer Joy.</p>
+          <p class="hero-copy">Propuesta orgánica que integra Cream, Blush y un toque de Sage dentro de la paleta oficial.</p>
+          <div class="cta-row"><a class="btn-rose" href="#footer-organica">Book a session</a></div>
+        </div>
+        <aside class="aside-card">
+          <span class="badge">Propuesta · Orgánica</span>
+          <h2>Ritmo natural</h2>
+          <p>Transiciones suaves entre tonos tierra y botánicos de la marca.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="pillars" id="footer-organica">
+      <article class="pillar"><h3>Coaching 1:1</h3><p>Acompañamiento adaptado a tu momento.</p></article>
+      <article class="pillar"><h3>Grupos</h3><p>Comunidad cálida y participativa.</p></article>
+      <article class="pillar"><h3>Bienestar</h3><p>Claridad diaria paso a paso.</p></article>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.menu-btn');
+    const stages = document.querySelectorAll('.preview-stage');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        buttons.forEach((b) => b.classList.remove('is-active'));
+        stages.forEach((s) => s.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const activeStage = document.getElementById('stage-' + target);
+        if (activeStage) activeStage.classList.add('is-active');
+      });
+    });
+  </script>
+</body>
+</html>
